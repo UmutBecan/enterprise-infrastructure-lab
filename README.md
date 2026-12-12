@@ -2,6 +2,8 @@
 
 > Infrastructure patterns, quality gates and an AI-agent operating model for a small engineering lab, documented the way they would be run in production.
 
+**In plain words.** This repository shows how to run a small IT environment in an orderly way: how backups are proven to restore, how access and the network are separated, and how incidents are written down. The restore drill below is a small program that backs up sample files, deletes them, restores them and checks that they match, so you can see the idea work in a minute.
+
 ## Run a restore drill
 
 A backup is only real once it has been restored and compared. This drill needs no cloud account and no admin rights; it uses a temporary directory and the Python standard library only.
@@ -23,7 +25,7 @@ Real output (Windows 11 Pro 10.0.26300, Python 3.12.10, run on 2026-11-17):
 RESULT: PASS (0.05s)
 ```
 
-Tests: `python -m unittest discover -s tests` ran 8 tests, OK, on the same machine (`make test` runs the same tests plus the shell restore test, but `make` is not installed on that machine, so the Makefile targets themselves were not run there). The CI workflow runs the same unittest command on ubuntu-latest. The drill covers file-level backup and restore of a small sample only; it does not test your real backup tool, storage or restore time.
+Tests: `python -m unittest discover -s tests` ran 41 tests, OK, on 2026-12-12, Windows 11 Pro and Python 3.12.10 (`make test` runs the same tests plus the shell restore test, but `make` is not installed on that machine, so the Makefile targets themselves were not run there). The CI workflow runs the same unittest command on ubuntu-latest. The drill covers file-level backup and restore of a small sample only; it does not test your real backup tool, storage or restore time.
 
 ### Audit-ready evidence: measured RTO/RPO and a sealed record
 
@@ -98,7 +100,7 @@ FAIL: seal mismatch (hmac-sha256): the record changed after sealing, or the wron
 VERDICT: INVALID
 ```
 
-What the record contains and how it maps to what an auditor typically asks for is in [docs/backup-recovery.md](docs/backup-recovery.md#evidence-for-an-auditor). Tests: `python -m unittest discover -s tests` now runs 34 tests (was 8).
+What the record contains and how it maps to what an auditor typically asks for is in [docs/backup-recovery.md](docs/backup-recovery.md#evidence-for-an-auditor). Tests: `python -m unittest discover -s tests` runs 41 tests (34 when the evidence record was added, 8 before that).
 
 Status of the examples: only `examples/backup/restore-test.sh` and this drill are executed by tests. The Terraform example in `examples/terraform/main.tf` is **not applied or validated** (see [examples/README.md](examples/README.md)).
 
