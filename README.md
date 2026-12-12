@@ -155,6 +155,7 @@ The layers, from governance down to the platform. Topology, data flows and the h
 | Documentation as code | [docs/documentation-sync.md](docs/documentation-sync.md) | in use |
 | Network segmentation and firewalling | [docs/network-segmentation.md](docs/network-segmentation.md) | reference pattern |
 | Backup and recovery | [docs/backup-recovery.md](docs/backup-recovery.md) | reference pattern |
+| Backup capacity incident and preflight check | [docs/backup-capacity-incident.md](docs/backup-capacity-incident.md) | measured incident, tool tested |
 | Quality engineering (QA, E2E, release gates) | [docs/quality-engineering.md](docs/quality-engineering.md) | in use |
 | Runnable examples: restore test, docs sync, access, Ansible, Terraform | examples/ | restore test runs and is tested; others checked, see examples/README.md |
 | Product measurement with privacy by design | [docs/measurement-and-privacy.md](docs/measurement-and-privacy.md) | reference pattern; implemented and tested, production rollout pending |
