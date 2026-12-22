@@ -16,7 +16,7 @@ If you changed the material, add: "Changes were made." Do not suggest that the a
 | Part | License |
 |---|---|
 | Everything not listed below (documents, templates, diagrams) | CC BY 4.0 (`LICENSE`) |
-| `examples/`, `scripts/`, `tests/`, `Makefile` (software and example configuration) | MIT (`LICENSE-CODE`) |
+| `examples/`, `tools/`, `scripts/`, `tests/`, `Makefile` (software and example configuration) | MIT (`LICENSE-CODE`) |
 
 ## Earlier versions
 Copies obtained before this change were published under the MIT License and stay under those terms for the people who received them.

@@ -186,4 +186,4 @@ All host names, addresses and identifiers are removed or replaced. Example addre
 ## License
 
 Documents: [CC BY 4.0](LICENSE). **Attribution is required**, see [ATTRIBUTION.md](ATTRIBUTION.md) for the wording.
-Software and examples (`examples/`, `scripts/`, `tests/`, `Makefile`): [MIT](LICENSE-CODE).
+Software and examples (`examples/`, `tools/`, `scripts/`, `tests/`, `Makefile`): [MIT](LICENSE-CODE).
