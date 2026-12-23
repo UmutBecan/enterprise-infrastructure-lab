@@ -8,7 +8,7 @@ How the lab fits together, drawn from the machine up to the screen I use. Addres
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/topology-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/topology-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/topology-dark.svg">
-  <img alt="The owner's devices reach the host only through a private mesh VPN. The host is one mini PC with the Proxmox VE hypervisor. Containers: an engineering workspace, a task platform, an agent gateway, an automation pilot and a monitoring trial that is off when idle. Virtual machines: Windows Server 2025, and a security monitoring machine that is off when idle. A firewall with VLANs is planned and not built. The host makes daily backups with a restore test. The workspace pushes documents and code to a hosted git copy." src="assets/topology-light.svg" width="880">
+  <img alt="The owner's devices reach the host only through a private mesh VPN. The host is one mini PC with the Proxmox VE hypervisor. Containers: an engineering workspace with the owner app, a task platform, an agent gateway, an automation pilot and a monitoring trial that is off when idle. Virtual machines: Windows Server 2025, and a security monitoring machine that is off when idle. A firewall with VLANs is planned and not built. The host makes daily backups with a restore test. The workspace pushes documents and code to a hosted git copy." src="assets/topology-light.svg" width="880">
 </picture>
 
 Legend: thick outline = in use · thin outline = built but off when idle, or outside the host · dotted = planned, not built · dashed = the host.
@@ -21,8 +21,10 @@ Why this shape: a hypervisor on one low-power machine gives me containers for qu
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/layers-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/layers-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/layers-dark.svg">
-  <img alt="Five layers from top to bottom: owner surface, work engine, products, quality and platform. Work passes down from one layer to the next. Governance limits every layer. The work engine reads from and writes to the knowledge layer." src="assets/layers-light.svg" width="880">
+  <img alt="Five layers from top to bottom: owner surface, work engine, products, quality and platform. Governance limits every layer. The work engine reads from and writes to the knowledge layer." src="assets/layers-light.svg" width="880">
 </picture>
+
+The figure groups the parts by purpose. The table lists the same lab by technical layer.
 
 | Layer | What lives here | Notes |
 |---|---|---|

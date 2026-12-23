@@ -118,7 +118,7 @@ Status of the examples: only `examples/backup/restore-test.sh` and this drill ar
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/layers-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="docs/assets/layers-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/layers-dark.svg">
-  <img alt="Five layers from top to bottom: owner surface, work engine, products, quality and platform. Work passes down from one layer to the next. Governance limits every layer. The work engine reads from and writes to the knowledge layer." src="docs/assets/layers-light.svg" width="880">
+  <img alt="Five layers from top to bottom: owner surface, work engine, products, quality and platform. Governance limits every layer. The work engine reads from and writes to the knowledge layer." src="docs/assets/layers-light.svg" width="880">
 </picture>
 
 The layers, from governance down to the platform. Topology, data flows and the host are drawn in docs/topology.md.
