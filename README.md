@@ -1,6 +1,6 @@
 # enterprise-infrastructure-lab
 
-> Infrastructure patterns, quality gates and an AI-agent operating model for a small engineering lab, documented the way they would be run in production.
+> Short reference designs for backup and recovery, network segmentation and access control, with a restore drill you can run in a minute. A design reference, not a deployable homelab.
 
 **In plain words.** This repository shows how to run a small IT environment in an orderly way: how backups are proven to restore, how access and the network are separated, and how incidents are written down. The restore drill below is a small program that backs up sample files, deletes them, restores them and checks that they match, so you can see the idea work in a minute.
 
@@ -9,6 +9,8 @@
 A backup is only real once it has been restored and compared. This drill needs no cloud account and no admin rights; it uses a temporary directory and the Python standard library only.
 
 ```bash
+git clone https://github.com/UmutBecan/enterprise-infrastructure-lab
+cd enterprise-infrastructure-lab
 python tools/restore_drill.py        # or: make restore-drill
 ```
 
@@ -112,37 +114,12 @@ Status of the examples: only `examples/backup/restore-test.sh` and this drill ar
 
 ## Architecture at a glance
 
-```mermaid
-%%{init: {"theme":"base","flowchart":{"curve":"basis","nodeSpacing":30,"rankSpacing":30},"themeVariables":{"lineColor":"#5B7BA6","primaryColor":"#EEF3FA","primaryBorderColor":"#5B7BA6","primaryTextColor":"#1D3557"}}}%%
-flowchart TB
-  classDef gov  fill:#FFF4E0,stroke:#C98A1B,color:#5A3B00,stroke-width:1.5px
-  classDef own  fill:#EAF0F8,stroke:#5B7BA6,color:#1D3557,stroke-width:1.5px
-  classDef eng  fill:#E8F3EC,stroke:#3D8B5A,color:#17432A,stroke-width:1.5px
-  classDef prod fill:#F1ECFA,stroke:#7A5BB0,color:#2E1D57,stroke-width:1.5px
-  classDef qa   fill:#FBECEC,stroke:#B24A4A,color:#5C1E1E,stroke-width:1.5px
-  classDef know fill:#E6F4F7,stroke:#2F8FA3,color:#0F3F4A,stroke-width:1.5px
-  classDef plat fill:#EDEDED,stroke:#6B6B6B,color:#222222,stroke-width:1.5px
-
-  GOV["<b>GOVERNANCE</b><br/>decision register with ages<br/>approval gates only a human passes<br/>evidence before claims"]
-  OWN["<b>OWNER SURFACE</b><br/>one management screen<br/>progress · decisions waiting · alerts"]
-  ENG["<b>WORK ENGINE</b><br/>coordinator and specialist roles<br/>work queue · engine chain"]
-  PRD["<b>PRODUCTS</b><br/>security monitoring · automation workflows<br/>privacy-minimised measurement"]
-  QA["<b>QUALITY</b><br/>unit · integration · negative · end-to-end<br/>visual · accessibility · human-signed release"]
-  PLT["<b>PLATFORM</b><br/>hypervisor · containers · VMs · private access<br/>backup with restore test · documentation sync"]
-  KNW["<b>KNOWLEDGE</b><br/>notes vault · hybrid search<br/>canonical documents"]
-
-  GOV -.->|"constrains every layer"| OWN
-  OWN --> ENG --> PRD --> QA --> PLT
-  ENG <-->|"read and write"| KNW
-
-  class GOV gov
-  class OWN own
-  class ENG eng
-  class PRD prod
-  class QA qa
-  class PLT plat
-  class KNW know
-```
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/layers-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/layers-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/layers-dark.svg">
+  <img alt="Five layers from top to bottom: owner surface, work engine, products, quality and platform. Governance limits every layer. The work engine reads from and writes to the knowledge layer." src="docs/assets/layers-light.svg" width="880">
+</picture>
 
 The layers, from governance down to the platform. Topology, data flows and the host are drawn in docs/topology.md.
 
@@ -161,7 +138,7 @@ The layers, from governance down to the platform. Topology, data flows and the h
 | Quality engineering (QA, E2E, release gates) | [docs/quality-engineering.md](docs/quality-engineering.md) | in use |
 | Runnable examples: restore test, docs sync, access, Ansible, Terraform | examples/ | restore test runs and is tested; others checked, see examples/README.md |
 | Product measurement with privacy by design | [docs/measurement-and-privacy.md](docs/measurement-and-privacy.md) | reference pattern; implemented and tested, production rollout pending |
-| Agent engine design | [docs/agent-engine.md](docs/agent-engine.md) | in use |
+| Agent engine design | [docs/agent-engine.md](docs/agent-engine.md); the maintained rules are in [agent-operating-model](https://github.com/UmutBecan/agent-operating-model) | in use |
 | Personal knowledge system | [docs/second-brain-knowledge-system.md](docs/second-brain-knowledge-system.md) | in use |
 | Architecture decision records | [docs/adr/](docs/adr/) | in use |
 
@@ -182,6 +159,10 @@ Start with the end-to-end architecture, then read the topic that matches your qu
 ## Sanitization
 
 All host names, addresses and identifiers are removed or replaced. Example addresses use the documentation ranges in RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24).
+
+## Author
+
+[Umut Becan](https://github.com/UmutBecan), IT infrastructure and security. Questions or work enquiries: [LinkedIn](https://www.linkedin.com/in/umutbecan).
 
 ## License
 
