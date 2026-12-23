@@ -1,6 +1,6 @@
 # enterprise-infrastructure-lab
 
-> Infrastructure patterns, quality gates and an AI-agent operating model for a small engineering lab, documented the way they would be run in production.
+> Short reference designs for backup and recovery, network segmentation and access control, with a restore drill you can run in a minute. A design reference, not a deployable homelab.
 
 **In plain words.** This repository shows how to run a small IT environment in an orderly way: how backups are proven to restore, how access and the network are separated, and how incidents are written down. The restore drill below is a small program that backs up sample files, deletes them, restores them and checks that they match, so you can see the idea work in a minute.
 
@@ -9,6 +9,8 @@
 A backup is only real once it has been restored and compared. This drill needs no cloud account and no admin rights; it uses a temporary directory and the Python standard library only.
 
 ```bash
+git clone https://github.com/UmutBecan/enterprise-infrastructure-lab
+cd enterprise-infrastructure-lab
 python tools/restore_drill.py        # or: make restore-drill
 ```
 
@@ -161,7 +163,7 @@ The layers, from governance down to the platform. Topology, data flows and the h
 | Quality engineering (QA, E2E, release gates) | [docs/quality-engineering.md](docs/quality-engineering.md) | in use |
 | Runnable examples: restore test, docs sync, access, Ansible, Terraform | examples/ | restore test runs and is tested; others checked, see examples/README.md |
 | Product measurement with privacy by design | [docs/measurement-and-privacy.md](docs/measurement-and-privacy.md) | reference pattern; implemented and tested, production rollout pending |
-| Agent engine design | [docs/agent-engine.md](docs/agent-engine.md) | in use |
+| Agent engine design | [docs/agent-engine.md](docs/agent-engine.md); the maintained rules are in [agent-operating-model](https://github.com/UmutBecan/agent-operating-model) | in use |
 | Personal knowledge system | [docs/second-brain-knowledge-system.md](docs/second-brain-knowledge-system.md) | in use |
 | Architecture decision records | [docs/adr/](docs/adr/) | in use |
 
@@ -182,6 +184,10 @@ Start with the end-to-end architecture, then read the topic that matches your qu
 ## Sanitization
 
 All host names, addresses and identifiers are removed or replaced. Example addresses use the documentation ranges in RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24).
+
+## Author
+
+[Umut Becan](https://github.com/UmutBecan), IT infrastructure and security. Questions or work enquiries: [LinkedIn](https://www.linkedin.com/in/umutbecan).
 
 ## License
 
