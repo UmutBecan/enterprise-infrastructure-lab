@@ -3,6 +3,10 @@
 Keep a Changelog format; Semantic Versioning for tagged releases. Dates are Europe/Istanbul.
 
 ## [Unreleased]
+### Removed
+- Compiled Python files (`__pycache__`), which held absolute paths from the author's machine; `.gitignore` keeps them out.
+### Changed
+- `tools/` is listed as MIT software in the license scope, as the v0.1.0 release notes already said. The FAQ names all code.
 
 ## [0.1.0] - 2026-12-13
 ### Changed
