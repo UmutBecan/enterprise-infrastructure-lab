@@ -9,6 +9,7 @@ Keep a Changelog format; Semantic Versioning for tagged releases. Dates are Euro
 - `tools/` is listed as MIT software in the license scope, as the v0.1.0 release notes already said. The FAQ names all code.
 - README: the first line names the restore drill, the quick start clones the repository first, and an author section is added. CONTRIBUTING no longer carries an internal note or points to a missing file.
 - One support address is used everywhere.
+- The layer and topology diagrams are redrawn as images with light, dark and phone versions; the remaining Mermaid diagrams follow the reader's theme.
 
 ## [0.1.0] - 2026-12-13
 ### Changed
